@@ -1,0 +1,54 @@
+@page "/todo"
+@rendermode InteractiveServer
+
+<h3>Todo (@todoItems.Count(todo => !todo.IsDone))</h3>
+
+<input @bind="newTodoText" />
+<button @onclick="AddTodo">Add todo</button>
+
+<ul>
+    @foreach (var item in todoItems)
+    {
+        <li>
+            <input type="checkbox" @bind="item.IsDone" />
+            @item.Title
+        </li>
+    }
+</ul>
+
+@code {
+    private List<TodoItem> todoItems = new();
+    private string newTodoText = string.Empty;
+
+    void AddTodo()
+    {
+        if (!string.IsNullOrWhiteSpace(newTodoText))
+        {
+            todoItems.Add(new TodoItem { Title = newTodoText });
+            newTodoText = string.Empty;
+        }
+    }
+
+
+    @* private List<TodoItem> todoItems = new List<TodoItem>();
+    private string newTodoText;
+
+    private void AddTodo()
+    {
+        if (!string.IsNullOrWhiteSpace(newTodoText))
+        {
+            todoItems.Add(new TodoItem { Text = newTodoText, IsCompleted = false });
+            newTodoText = string.Empty;
+        }
+    }
+
+    private void ToggleCompletion(TodoItem item)
+    {
+        item.IsCompleted = !item.IsCompleted;
+    }
+
+    private void RemoveTodo(TodoItem item)
+    {
+        todoItems.Remove(item);
+    } *@
+}
